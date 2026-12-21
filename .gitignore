@@ -6,3 +6,6 @@ node_modules/
 tests/hasil/
 *.log
 next-env.d.ts
+
+# Graf kode graphify (dibangun ulang otomatis, tidak di-commit) - SERVER-00001
+graphify-out/
