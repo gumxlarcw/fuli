@@ -279,22 +279,13 @@ export function pisahkanBlokUi(isi: string): { teks: string; ui: MetaUi | null }
 }
 
 /**
- * Baris "Sumber:" dan nomor WhatsApp dibuang dari teks karena sudah tampil rapi di bawah data.
- * Pola disalin dari cleanAssistantBubbleText di frontend lama.
+ * Teks jawaban ditampilkan apa adanya; hanya baris kosong berlebih yang dirapikan.
+ * Jangan membuang baris "Sumber:" atau kontak WhatsApp di sini: daftar sumber di bawah data sering
+ * kosong, dan pola lama ikut membuang kalimat lanjutan serta memotong tautan wa.me di titiknya.
  */
 export function rapikanTeks(teks: string): string {
   if (!teks) return teks;
-  return teks
-    .replace(/^[\s]*(?:\*{0,2}|\()?Sumber\s*:\s*.+?(?:\*{0,2}|\))?$/gim, "")
-    .replace(/\[Sumber:\s*[^\]]+\]/gi, "")
-    .replace(/(?:untuk\s+(?:konfirmasi|informasi|bantuan)[^.]*?)?(?:silakan\s+)?hubungi\s+BPS\s+Maluku\s+Utara\s+via\s+WhatsApp[^.\n]*[.\n]?/gi, "")
-    .replace(/^[\s]*\[?\+?62[\s-]?851[\s-]?7676[\s-]?4422\]?\s*(?:\(https?:\/\/wa\.me\/[^)]+\))?\s*$/gim, "")
-    .replace(/\[?\+?62[\s-]?851[\s-]?7676[\s-]?4422\]?\s*\(https?:\/\/wa\.me\/[^)]+\)/g, "")
-    .replace(/WhatsApp\s+di\s*\.?\s*$/gim, "")
-    .replace(/\n{3,}/g, "\n\n")
-    .trim()
-    .replace(/(?:silakan|via)\s*\.?\s*$/im, "")
-    .trim();
+  return teks.replace(/\n{3,}/g, "\n\n").trim();
 }
 
 /** Mengubah baris backend menjadi pesan tampilan. */
