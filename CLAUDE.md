@@ -47,6 +47,11 @@ git archive HEAD | ssh app 'sudo -u app-public env HOME=/home/app-public tar -x 
 ssh app 'sudo -u app-public env HOME=/home/app-public bash -c "cd /opt/public/fuli && npx next build && pm2 reload fuli"'
 ```
 
+**`HOST` wajib diisi bila Fuli didaftarkan ulang di PM2.** `ecosystem.config.cjs` memakai `127.0.0.1` bila `HOST` kosong,
+sehingga Fuli hanya mendengar di loopback dan `edge` tidak bisa menjangkaunya. `pm2 reload fuli` dan reboot memakai argumen
+yang sudah tersimpan (`pm2 save`), jadi tidak terpengaruh. Daftar ulang: `HOST=<alamat LAN app> pm2 start ecosystem.config.cjs`,
+cek alamat dengarnya dengan `ss -ltn`, lalu `pm2 save`. Alamatnya jangan ditulis di repo ini (repo publik).
+
 ## Sebelum menyatakan selesai
 
 `npx tsc --noEmit` dan `npx next build` lolos, lalu uji di Chromium sungguhan: jawaban mengalir, muat ulang memulihkan riwayat,
